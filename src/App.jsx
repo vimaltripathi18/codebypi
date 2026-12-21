@@ -22,18 +22,6 @@ const projects = [
   { title: "Mr. Coffee Shop", type: "Development", category: "E-commerce", summary: "A warm, modern food ordering website for a local coffee shop.", image: "mr-coffee-shop.png", alt: "Mr. Coffee Shop ordering website" },
 ];
 
-const projectRoutes = {
-  "United Institute": "united-institute",
-  SkillMatcher: "skillmatcher",
-  "Sangamlal Pandey Memorial Society": "ngo-sangamlal-pandey",
-  CorporateMajdoor: "corporatemajdoor",
-  "Mr. Coffee Shop": "mr-coffee-shop",
-  "Listen Together": "listen-together",
-  "HIT Hotels": "hit-hotel",
-  "HIT Men Salon": "hit-men-salon",
-  "HIT Films Production": "hit-films-production",
-};
-
 const services = [
   { name: "Creative Design", description: "Distinctive visual design for brands and campaigns across social media, short-form video, websites, and digital marketing.", items: ["Social media posts", "Reel and video creatives", "Web and landing page design", "Campaign and promotional graphics"] },
   { name: "Website Development", description: "Fast, accessible, and visually impressive websites built with modern technologies. From marketing sites to complex web platforms.", items: ["Responsive design", "Performance optimization", "CMS integration", "SEO foundation"] },
@@ -488,7 +476,7 @@ function WorkSection() {
       </div>
       <div className="project-grid" aria-live="polite">
         {filtered.map((project, index) => (
-          <a className={`project-card reveal project-device-${project.type === "Design" ? (index % 2 ? "phone" : "tablet") : (index % 3 === 0 ? "tablet" : "laptop")}`} href={project.type === "Design" ? "https://codebypii.vercel.app/work" : `https://codebypii.vercel.app/work/${projectRoutes[project.title] || project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`} target="_blank" rel="noreferrer" key={project.title}
+          <a className={`project-card reveal project-device-${project.type === "Design" ? (index % 2 ? "phone" : "tablet") : (index % 3 === 0 ? "tablet" : "laptop")}`} href="#contact" key={project.title}
             onPointerMove={(event) => {
               if (!window.matchMedia("(pointer: fine)").matches) return;
               const rect = event.currentTarget.getBoundingClientRect();
